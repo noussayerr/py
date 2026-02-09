@@ -1,0 +1,152 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Athlete Nutrition Tracker{% endblock %}
+
+{% block body %}
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Optimisez Votre Performance</h1>
+                    <p class="lead mb-4">Suivi nutritionnel professionnel pour athlètes et coachs. Planifiez, suivez et améliorez les performances avec notre plateforme complète.</p>
+                    {% if not app.user %}
+                        <div class="d-flex gap-3">
+                            <a href="{{ path('app_register') }}" class="btn btn-success btn-lg">
+                                <i class="fas fa-user-plus me-2"></i>Commencer Gratuitement
+                            </a>
+                            <a href="{{ path('app_login') }}" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>Se Connecter
+                            </a>
+                        </div>
+                    {% else %}
+                        <div class="d-flex gap-3">
+                            {% if 'ROLE_COACH' in app.user.roles %}
+                                <a href="#" class="btn btn-success btn-lg">
+                                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard Coach
+                                </a>
+                            {% else %}
+                                <a href="#" class="btn btn-success btn-lg">
+                                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard Athlète
+                                </a>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                         class="img-fluid rounded-4 shadow-lg" 
+                         alt="Athlete Nutrition">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h3 class="h4 mb-3">Plans Nutritionnels</h3>
+                <p class="text-muted">Créez et suivez des plans alimentaires personnalisés pour chaque athlète.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 class="h4 mb-3">Suivi des Performances</h3>
+                <p class="text-muted">Analysez les progrès avec des graphiques détaillés et des rapports.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 class="h4 mb-3">Collaboration</h3>
+                <p class="text-muted">Travaillez en équipe avec vos coachs et athlètes sur une seule plateforme.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Info Section (if logged in) -->
+    {% if app.user %}
+        <div class="card mb-5">
+            <div class="card-header">
+                <h3 class="mb-0">Bienvenue, {{ app.user.fullName }}!</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Vos Informations</h5>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Nom Complet:</span>
+                                <strong>{{ app.user.fullName }}</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Email:</span>
+                                <strong>{{ app.user.email }}</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Rôle:</span>
+                                <span class="badge bg-primary">
+                                    {% if 'ROLE_COACH' in app.user.roles %}
+                                        Coach
+                                    {% elseif 'ROLE_ATHLETE' in app.user.roles %}
+                                        Athlète
+                                    {% else %}
+                                        Utilisateur
+                                    {% endif %}
+                                </span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>Statut:</span>
+                                <span class="badge bg-success">{{ app.user.status }}</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        {% if app.user is instanceof('App\\Entity\\Coach') %}
+                            <h5>Informations Coach</h5>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>Spécialité:</span>
+                                    <strong>{{ app.user.specialite }}</strong>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>Années d'expérience:</span>
+                                    <strong>{{ app.user.anneesExperience }} ans</strong>
+                                </li>
+                            </ul>
+                        {% elseif app.user is instanceof('App\\Entity\\Athlete') %}
+                            <h5>Informations Athlète</h5>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>Âge:</span>
+                                    <strong>{{ app.user.age }} ans</strong>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>Niveau:</span>
+                                    <strong>{{ app.user.niveau }}</strong>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>Poids/Taille:</span>
+                                    <strong>{{ app.user.poids }}kg / {{ app.user.taille }}m</strong>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>IMC:</span>
+                                    <strong>{{ app.user.IMC }}</strong>
+                                </li>
+                            </ul>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

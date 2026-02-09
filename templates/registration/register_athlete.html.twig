@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription Athlète - Athlete Nutrition Tracker{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-header text-center">
+                <h3 class="mb-0"><i class="fas fa-running me-2"></i>Inscription Athlète - Étape 2</h3>
+            </div>
+            <div class="card-body p-4">
+                <div class="alert alert-info mb-4">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Vous allez créer un compte Athlète pour {{ baseData.fullName }}
+                </div>
+
+                {{ form_start(athleteForm) }}
+                    <div class="mb-3">
+                        {{ form_label(athleteForm.age, null, {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(athleteForm.age, {'attr': {'class': 'form-control'}}) }}
+                        <div class="form-text text-danger">
+                            {{ form_errors(athleteForm.age) }}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(athleteForm.niveau, null, {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(athleteForm.niveau, {'attr': {'class': 'form-select'}}) }}
+                        <div class="form-text text-danger">
+                            {{ form_errors(athleteForm.niveau) }}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(athleteForm.poids, null, {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(athleteForm.poids, {'attr': {'class': 'form-control'}}) }}
+                        <div class="form-text text-danger">
+                            {{ form_errors(athleteForm.poids) }}
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        {{ form_label(athleteForm.taille, null, {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(athleteForm.taille, {'attr': {'class': 'form-control'}}) }}
+                        <div class="form-text text-danger">
+                            {{ form_errors(athleteForm.taille) }}
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-check me-2"></i>Créer mon compte Athlète
+                        </button>
+                        <a href="{{ path('app_register') }}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Retour
+                        </a>
+                    </div>
+                {{ form_end(athleteForm) }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
